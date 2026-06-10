@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Background color matching your image -->
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="#F5F2EE" />
+        </shape>
+    </item>
+
+    <!-- Your WordFire splash image centered -->
+    <item
+        android:drawable="@drawable/wordfire_splash"
+        android:gravity="center" />
+
+</layer-list>

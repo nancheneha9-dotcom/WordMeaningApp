@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="24dp">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Drag to adjust font size"
+        android:textSize="14sp"
+        android:textColor="#888"
+        android:layout_marginBottom="16dp" />
+
+    <SeekBar
+        android:id="@+id/seekBarFont"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:max="18"
+        android:layout_marginBottom="20dp" />
+
+    <TextView
+        android:id="@+id/tvFontPreview"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="The quick brown fox. / Der Fuchs springt."
+        android:textColor="#333"
+        android:lineSpacingExtra="4dp" />
+
+</LinearLayout>
