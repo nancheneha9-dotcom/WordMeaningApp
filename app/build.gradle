@@ -12,6 +12,9 @@ android {
         targetSdk 34
         versionCode 1
         versionName "1.0"
+
+        // ✅ This forces all support libraries to use AndroidX
+        multiDexEnabled true
     }
 
     buildTypes {
@@ -24,50 +27,77 @@ android {
         sourceCompatibility JavaVersion.VERSION_1_8
         targetCompatibility JavaVersion.VERSION_1_8
     }
+
+    packaging {
+        resources {
+            excludes += [
+                    'META-INF/DEPENDENCIES',
+                    'META-INF/LICENSE',
+                    'META-INF/LICENSE.txt',
+                    'META-INF/NOTICE',
+                    'META-INF/NOTICE.txt',
+                    'META-INF/*.SF',
+                    'META-INF/*.DSA',
+                    'META-INF/*.RSA'
+            ]
+        }
+    }
+}
+
+// ✅ Force all old support libraries to use AndroidX versions
+configurations.all {
+    resolutionStrategy {
+        force 'androidx.core:core:1.9.0'
+        force 'androidx.appcompat:appcompat:1.6.1'
+    }
+    exclude group: 'com.android.support', module: 'support-compat'
+    exclude group: 'com.android.support', module: 'support-annotations'
+    exclude group: 'com.android.support', module: 'support-v4'
+    exclude group: 'com.android.support', module: 'support-core-utils'
+    exclude group: 'com.android.support', module: 'support-core-ui'
+    exclude group: 'com.android.support', module: 'support-fragment'
+    exclude group: 'com.android.support', module: 'appcompat-v7'
 }
 
 dependencies {
     implementation 'androidx.appcompat:appcompat:1.6.1'
     implementation 'com.google.android.material:material:1.11.0'
     implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
+    implementation 'androidx.multidex:multidex:2.0.1'
 
-    // Retrofit + OkHttp
+    // Retrofit
     implementation 'com.squareup.retrofit2:retrofit:2.9.0'
     implementation 'com.squareup.retrofit2:converter-gson:2.9.0'
     implementation 'com.squareup.okhttp3:logging-interceptor:4.12.0'
 
-    // PDF reading
-    implementation 'com.tom-roush:pdfbox-android:2.0.27.0'
+    // PDF Viewer
+    implementation 'com.github.barteksc:AndroidPdfViewer:3.1.0-beta.1'
 
-    // DOCX reading
+    // DOCX reading — exclude old support library
     implementation('org.apache.poi:poi-ooxml:5.2.3') {
+        exclude group: 'com.android.support'
         exclude group: 'org.apache.logging.log4j', module: 'log4j-api'
     }
     implementation('org.apache.xmlbeans:xmlbeans:5.2.0') {
+        exclude group: 'com.android.support'
         exclude group: 'org.apache.logging.log4j', module: 'log4j-api'
     }
     implementation 'org.slf4j:slf4j-android:1.7.36'
 
-    // ✅ Google ML Kit — On-device Translation (FREE, no API key)
+    // ML Kit
     implementation 'com.google.mlkit:translate:17.0.3'
-
-    // ✅ Google ML Kit — Language Identification
     implementation 'com.google.mlkit:language-id:17.0.6'
 
-    testImplementation 'junit:junit:4.13.2'
-    androidTestImplementation 'androidx.test.ext:junit:1.1.5'
-    androidTestImplementation 'androidx.test.espresso:espresso-core:3.5.1'
-
-    // Room Database — save words locally
+    // Room Database
     implementation 'androidx.room:room-runtime:2.6.1'
     annotationProcessor 'androidx.room:room-compiler:2.6.1'
 
-// Text-to-Speech is built into Android — no dependency needed
-
-// SharedPreferences — already in Android SDK
-// RecyclerView for word history/saved words list
+    // RecyclerView and CardView
     implementation 'androidx.recyclerview:recyclerview:1.3.2'
-
-// CardView for UI cards
     implementation 'androidx.cardview:cardview:1.0.0'
+
+    // Test
+    testImplementation 'junit:junit:4.13.2'
+    androidTestImplementation 'androidx.test.ext:junit:1.1.5'
+    androidTestImplementation 'androidx.test.espresso:espresso-core:3.5.1'
 }

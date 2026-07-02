@@ -10,8 +10,10 @@ import android.widget.TextView;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.app.AppCompatDelegate;
 
 import com.example.wordmeaningapp.utils.MLKitTranslationManager;
+import com.example.wordmeaningapp.utils.PreferenceManager;
 
 public class MainActivity extends AppCompatActivity {
 
@@ -22,6 +24,12 @@ public class MainActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        PreferenceManager prefs = new PreferenceManager(this);
+        AppCompatDelegate.setDefaultNightMode(
+                prefs.isNightMode()
+                        ? AppCompatDelegate.MODE_NIGHT_YES
+                        : AppCompatDelegate.MODE_NIGHT_NO
+        );
         setContentView(R.layout.activity_main);
 
         Button btnPickFile = findViewById(R.id.btnPickFile);

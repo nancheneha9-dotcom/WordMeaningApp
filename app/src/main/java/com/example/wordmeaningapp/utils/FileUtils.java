@@ -3,10 +3,6 @@ package com.example.wordmeaningapp.utils;
 import android.content.Context;
 import android.net.Uri;
 
-import com.tom_roush.pdfbox.android.PDFBoxResourceLoader;
-import com.tom_roush.pdfbox.pdmodel.PDDocument;
-import com.tom_roush.pdfbox.text.PDFTextStripper;
-
 import org.apache.poi.xwpf.usermodel.XWPFDocument;
 import org.apache.poi.xwpf.usermodel.XWPFParagraph;
 
@@ -26,15 +22,19 @@ public class FileUtils {
 
             if (mimeType.equals("text/plain")) {
                 return readTextFile(inputStream);
-            } else if (mimeType.equals("application/pdf")) {
-                return readPdfFile(context, inputStream);
             } else if (mimeType.contains("wordprocessingml")
                     || mimeType.equals("application/msword")) {
                 return readDocxFile(inputStream);
+            } else if (mimeType.equals("application/pdf")) {
+                // PDF is now rendered visually by AndroidPdfViewer
+                // Text extraction not needed for display
+                // Only used as fallback for word lookup
+                return "";
             } else {
                 // Fallback: try reading as plain text
                 return readTextFile(inputStream);
             }
+
         } catch (Exception e) {
             e.printStackTrace();
             return "Error reading file: " + e.getMessage();
@@ -49,15 +49,6 @@ public class FileUtils {
             sb.append(line).append("\n");
         }
         return sb.toString();
-    }
-
-    private static String readPdfFile(Context context, InputStream is) throws Exception {
-        PDFBoxResourceLoader.init(context);
-        PDDocument document = PDDocument.load(is);
-        PDFTextStripper stripper = new PDFTextStripper();
-        String text = stripper.getText(document);
-        document.close();
-        return text;
     }
 
     private static String readDocxFile(InputStream is) throws Exception {

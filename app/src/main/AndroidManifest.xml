@@ -14,7 +14,7 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.WordMeaningApp">
 
-        <!-- Splash Activity — LAUNCHER -->
+        <!-- Splash — LAUNCHER -->
         <activity
             android:name=".SplashActivity"
             android:exported="true"
@@ -25,7 +25,7 @@
             </intent-filter>
         </activity>
 
-        <!-- Main Activity -->
+        <!-- Main -->
         <activity
             android:name=".MainActivity"
             android:exported="false" />
@@ -36,10 +36,12 @@
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
 
-         <!-- Saved Words -->
+        <!-- ✅ Saved Words — must be exact package -->
         <activity
-            android:name=".utils.SavedWordsActivity"
-            android:exported="false" />
+            android:name=".ui.SavedWordsActivity"
+            android:exported="false"
+            android:parentActivityName=".DocumentReaderActivity" />
+
 
     </application>
 

@@ -10,17 +10,26 @@ import android.view.animation.AnimationUtils;
 import android.widget.ImageView;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.app.AppCompatDelegate;
 
 import com.example.wordmeaningapp.utils.MLKitTranslationManager;
+import com.example.wordmeaningapp.utils.PreferenceManager;
 
 @SuppressLint("CustomSplashScreen")
 public class SplashActivity extends AppCompatActivity {
 
     private static final int SPLASH_DURATION = 3000; // 3 seconds
 
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        PreferenceManager prefs = new PreferenceManager(this);
+        AppCompatDelegate.setDefaultNightMode(
+                prefs.isNightMode()
+                        ? AppCompatDelegate.MODE_NIGHT_YES
+                        : AppCompatDelegate.MODE_NIGHT_NO
+        );
         setContentView(R.layout.activity_splash);
 
         ImageView ivSplash = findViewById(R.id.ivSplash);
